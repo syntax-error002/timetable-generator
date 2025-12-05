@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Timetable Generator - Create optimized study schedules based on exam dates and priorities">
+  <title>Smart Timetable Generator</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="background-animation">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>Smart Timetable Generator</h1>
+      <p>Create your perfect study schedule in seconds. Input your subjects and exam dates, and let our intelligent algorithm do the rest.</p>
+    </header>
+
+    <!-- Input Section -->
+    <section class="input-section">
+      <div class="card">
+        <h2 class="section-title">Add Your Subjects</h2>
+        
+        <div class="input-group">
+          <div class="input-wrapper">
+            <label for="subject-name">Subject Name</label>
+            <input type="text" id="subject-name" placeholder="e.g., Mathematics">
+          </div>
+          
+          <div class="input-wrapper">
+            <label for="exam-date">Exam Date</label>
+            <input type="date" id="exam-date">
+          </div>
+          
+          <div class="input-wrapper">
+            <label for="difficulty">Difficulty / Importance <span class="slider-value" id="difficulty-value">5</span></label>
+            <input type="range" id="difficulty" min="1" max="10" value="5">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="add-subject-btn">
+          <span>➕</span>
+          <span>Add Subject</span>
+        </button>
+
+        <div id="subjects-list" class="subjects-list mt-2"></div>
+      </div>
+    </section>
+
+    <!-- Study Preferences -->
+    <section class="input-section">
+      <div class="card">
+        <h2 class="section-title">Study Preferences</h2>
+        
+        <div class="input-group">
+          <div class="input-wrapper">
+            <label for="start-date">Start Date</label>
+            <input type="date" id="start-date">
+          </div>
+          
+          <div class="input-wrapper">
+            <label for="daily-hours">Daily Study Hours <span class="slider-value" id="hours-value">4</span></label>
+            <input type="range" id="daily-hours" min="2" max="12" value="4">
+          </div>
+          
+          <div class="input-wrapper">
+            <label for="session-length">Session Length (hours) <span class="slider-value" id="session-value">2</span></label>
+            <input type="range" id="session-length" min="1" max="4" step="0.5" value="2">
+          </div>
+        </div>
+
+        <div class="btn-group mt-2">
+          <button class="btn btn-primary" id="generate-btn">
+            <span>🚀</span>
+            <span>Generate Timetable</span>
+          </button>
+          <button class="btn btn-secondary" id="clear-btn">
+            <span>🗑️</span>
+            <span>Clear All</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timetable Display -->
+    <section class="timetable-section hidden" id="timetable-section">
+      <div class="timetable-controls">
+        <h2 class="section-title mb-0">Your Study Timetable</h2>
+        <div class="btn-group">
+          <button class="btn btn-secondary" id="export-btn">
+            <span>📄</span>
+            <span>Export PDF</span>
+          </button>
+          <button class="btn btn-secondary" onclick="window.print()">
+            <span>🖨️</span>
+            <span>Print</span>
+          </button>
+        </div>
+      </div>
+      
+      <div class="timetable" id="timetable"></div>
+    </section>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
