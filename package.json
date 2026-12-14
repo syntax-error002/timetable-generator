@@ -1,0 +1,18 @@
+{
+  "name": "smart-timetable-generator",
+  "version": "1.0.0",
+  "description": "Turn your exam dates into a day-by-day study plan with revision days. Zero dependencies, runs in the browser.",
+  "private": true,
+  "license": "MIT",
+  "author": "Shaswat Kureel",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/syntax-error002/timetable-generator.git"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -731,3 +731,69 @@ input[type="range"]::-moz-range-thumb:hover {
 .mb-1 { margin-bottom: var(--spacing-sm); }
 .mb-2 { margin-bottom: var(--spacing-md); }
 .mb-3 { margin-bottom: var(--spacing-lg); }
+
+/* ===== Exam days, summary, warnings, footer ===== */
+.session.exam {
+  border-left-color: var(--danger);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.session-type.exam {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+}
+
+.form-message {
+  margin-top: var(--spacing-sm);
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.plan-summary {
+  margin-bottom: var(--spacing-md);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--spacing-xs);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: var(--text-secondary);
+}
+
+.summary-row.short {
+  border-color: rgba(245, 158, 11, 0.6);
+  color: var(--warning);
+}
+
+.plan-warnings {
+  margin-top: var(--spacing-sm);
+  padding-left: 1.25rem;
+  color: var(--warning);
+}
+
+.footer {
+  text-align: center;
+  color: var(--text-muted);
+  padding: var(--spacing-lg) 0;
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: var(--accent-primary);
+}
+
+@media print {
+  .footer,
+  .plan-warnings {
+    display: none;
+  }
+}

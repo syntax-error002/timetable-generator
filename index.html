@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Smart Timetable Generator - Create optimized study schedules based on exam dates and priorities">
+  <meta name="description" content="Free study timetable generator: add your subjects and exam dates and get a day-by-day plan with revision days. Runs offline in your browser.">
+  <meta property="og:title" content="Smart Timetable Generator">
+  <meta property="og:description" content="Add your exams, get a day-by-day study plan with revision days. Free, private, no sign-up.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
   <title>Smart Timetable Generator</title>
   
   <!-- Google Fonts -->
@@ -51,10 +54,12 @@
           </div>
         </div>
 
-        <button class="btn btn-primary" id="add-subject-btn">
+        <button class="btn btn-primary" id="add-subject-btn" type="button">
           <span>➕</span>
           <span>Add Subject</span>
         </button>
+
+        <p id="form-message" class="form-message hidden" role="alert"></p>
 
         <div id="subjects-list" class="subjects-list mt-2"></div>
       </div>
@@ -83,11 +88,11 @@
         </div>
 
         <div class="btn-group mt-2">
-          <button class="btn btn-primary" id="generate-btn">
+          <button class="btn btn-primary" id="generate-btn" type="button">
             <span>🚀</span>
             <span>Generate Timetable</span>
           </button>
-          <button class="btn btn-secondary" id="clear-btn">
+          <button class="btn btn-secondary" id="clear-btn" type="button">
             <span>🗑️</span>
             <span>Clear All</span>
           </button>
@@ -100,22 +105,30 @@
       <div class="timetable-controls">
         <h2 class="section-title mb-0">Your Study Timetable</h2>
         <div class="btn-group">
-          <button class="btn btn-secondary" id="export-btn">
-            <span>📄</span>
-            <span>Export PDF</span>
+          <button class="btn btn-secondary" id="ics-btn" type="button">
+            <span>📅</span>
+            <span>Add to Calendar (.ics)</span>
           </button>
-          <button class="btn btn-secondary" onclick="window.print()">
+          <button class="btn btn-secondary" id="print-btn" type="button">
             <span>🖨️</span>
-            <span>Print</span>
+            <span>Print / Save as PDF</span>
           </button>
         </div>
       </div>
       
+      <div class="plan-summary" id="plan-summary" aria-live="polite"></div>
+
       <div class="timetable" id="timetable"></div>
     </section>
+
+    <footer class="footer">
+      <p>Runs entirely in your browser. Nothing is uploaded. ·
+        <a href="https://github.com/syntax-error002/timetable-generator">Source on GitHub</a></p>
+    </footer>
   </div>
 
   <!-- JavaScript -->
+  <script src="scheduler.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
